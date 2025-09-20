@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgriConnect — Portfolio</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <button id="collapseBtn" aria-label="Toggle menu">☰</button>
+        <h1>AgriConnect</h1>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-target="dashboard">Dashboard</button>
+        <button class="nav-item" data-target="seeds">Seed Recommendations</button>
+        <button class="nav-item" data-target="tracker">Resource Tracker</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button id="darkToggle" class="toggle">🌙 Dark</button>
+        <small class="version">v1.2 — Portfolio</small>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p class="muted">Smart crops & resource management for small farmers</p>
+        </div>
+        <div class="user-actions">
+          <button id="refreshBtn">⟳ Refresh</button>
+        </div>
+      </header>
+
+      <section class="content" id="content">
+        <!-- Dashboard -->
+        <section id="dashboard" class="panel active-panel">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Upcoming Weather</h3>
+              <div id="weatherArea" class="weather-grid">
+                <!-- Weather cards injected here -->
+                <div class="loader">Loading weather…</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Quick Summary</h3>
+              <div id="summaryArea" class="summary">
+                <p class="muted">No data yet — press Refresh to simulate live data.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card full">
+            <h3>Field Snapshot</h3>
+            <div class="field-snapshot">
+              <div>
+                <strong id="totalCost">ZAR 0</strong>
+                <div class="muted">Total Cost</div>
+              </div>
+              <div>
+                <strong id="totalProfit">ZAR 0</strong>
+                <div class="muted">Total Estimated Revenue</div>
+              </div>
+              <div>
+                <strong id="net">ZAR 0</strong>
+                <div class="muted">Net</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Season/Seed Recommendation -->
+        <section id="seeds" class="panel">
+          <div class="card">
+            <h3>Seed Recommendation Tool</h3>
+            <form id="seedForm" class="form-grid">
+              <label>
+                Season
+                <select id="season">
+                  <option value="summer">Summer</option>
+                  <option value="winter">Winter</option>
+                  <option value="rainy">Rainy</option>
+                </select>
+              </label>
+
+              <label>
+                Soil Type
+                <select id="soil">
+                  <option value="sandy">Sandy</option>
+                  <option value="clay">Clay</option>
+                  <option value="loam">Loam</option>
+                </select>
+              </label>
+
+              <label>
+                Field Size (ha)
+                <input type="number" id="fieldSize" min="0.01" step="0.01" value="0.5" />
+              </label>
+
+              <label class="stretch">
+                <button type="submit" class="primary">Get Recommendations</button>
+              </label>
+            </form>
+
+            <div id="seedResults" class="result-area">
+              <p class="muted">Recommendations will appear here.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Why these crops?</h3>
+            <div id="seedRationale" class="muted small">Select season & soil to see the rationale.</div>
+          </div>
+        </section>
+
+        <!-- Resource Tracker -->
+        <section id="tracker" class="panel">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Add Resource Entry</h3>
+              <form id="resourceForm" class="form-grid">
+                <label>
+                  Item
+                  <input id="item" required placeholder="Fertilizer / Seed / Labor" />
+                </label>
+                <label>
+                  Cost (ZAR)
+                  <input id="cost" type="number" min="0" step="0.01" required />
+                </label>
+                <label>
+                  Estimated Revenue (ZAR)
+                  <input id="revenue" type="number" min="0" step="0.01" required />
+                </label>
+                <label class="stretch">
+                  <button type="submit" class="primary">Add Entry</button>
+                </label>
+              </form>
+              <div class="muted small">Entries persist in your browser (localStorage).</div>
+            </div>
+
+            <div class="card">
+              <h3>Totals</h3>
+              <div class="totals">
+                <div><span>Total Cost</span><strong id="totCost">ZAR 0</strong></div>
+                <div><span>Total Revenue</span><strong id="totRev">ZAR 0</strong></div>
+                <div><span>Net</span><strong id="totNet">ZAR 0</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card full">
+            <h3>Profit vs Cost</h3>
+            <canvas id="trackerChart" height="100"></canvas>
+            <div class="entries" id="entriesList"></div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <small>© 2025 AgriConnect • small farmers tracker </small>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
+<body>
+  
